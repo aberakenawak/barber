@@ -1,0 +1,27 @@
+<?php
+// All fixed Amharic sentences of the public pages
+return [
+    'home'          => 'መነሻ',
+    'services'      => 'አገልግሎቶች',
+    'gallery'       => 'ፎቶዎች እና አድራሻ',
+    'welcome'       => 'እንኳን ደህና መጡ ወደ',
+    'slogan'        => 'አምረው ይታዩ። ተራዎን በኢንተርኔት ይያዙ፣ መጠበቅ ይቅር።',
+    'book_now'      => 'አሁን ይያዙ',
+    'book_style'    => 'ይህን ስታይል ይያዙ',
+    'address'       => 'አድራሻ',
+    'phone'         => 'ስልክ',
+    'hours'         => 'የሥራ ሰዓት',
+    'every_day'     => 'በየቀኑ ክፍት ነው',
+    'featured'      => 'ተመራጭ ስታይሎች',
+    'watch'         => 'በቲክቶክ ይመልከቱ',
+    'scan'          => 'ለመያዝ ስካን ያድርጉ',
+    'price'         => 'ዋጋ',
+    'birr'          => 'ብር',
+    'minutes'       => 'ደቂቃ',
+    'no_services'   => 'አሁን ምንም አገልግሎት የለም።',
+    'our_work'      => 'ሥራዎቻችን',
+    'no_photos'     => 'ፎቶዎች በቅርቡ ይመጣሉ።',
+    'follow'        => 'በቲክቶክ ይከተሉን',
+    'contact'       => 'ያግኙን',
+    'find_us'       => 'በካርታ ላይ ያግኙን',
+];

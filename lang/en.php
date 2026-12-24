@@ -1,0 +1,27 @@
+<?php
+// All fixed English sentences of the public pages
+return [
+    'home'          => 'Home',
+    'services'      => 'Services',
+    'gallery'       => 'Gallery and Contact',
+    'welcome'       => 'Welcome to',
+    'slogan'        => 'Look sharp. Book your turn online and skip the waiting.',
+    'book_now'      => 'Book now',
+    'book_style'    => 'Book this style',
+    'address'       => 'Address',
+    'phone'         => 'Phone',
+    'hours'         => 'Opening hours',
+    'every_day'     => 'Open every day',
+    'featured'      => 'Featured styles',
+    'watch'         => 'Watch on TikTok',
+    'scan'          => 'Scan to book',
+    'price'         => 'Price',
+    'birr'          => 'Birr',
+    'minutes'       => 'minutes',
+    'no_services'   => 'No services are available now.',
+    'our_work'      => 'Our work',
+    'no_photos'     => 'Photos are coming soon.',
+    'follow'        => 'Follow us on TikTok',
+    'contact'       => 'Contact us',
+    'find_us'       => 'Find us on the map',
+];
