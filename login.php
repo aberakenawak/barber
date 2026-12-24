@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             unset($_SESSION['after_login']);
             redirect($back);
         }
-        redirect(dashboard_page($user['role_name']));
+                redirect($user['role_name'] === 'customer' ? 'index.php' : dashboard_page($user['role_name']));
     }
     flash('danger', 'Wrong phone number or password.');
 }
