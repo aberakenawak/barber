@@ -90,10 +90,6 @@ $lastDay  = date('Y-m-d', strtotime('+' . (int) setting('advance_booking_days', 
 $title = $t('Book'); $width = '600px';
 require __DIR__ . '/includes/header.php';
 ?>
-<div class="text-end mb-2">
-  <a class="btn btn-sm <?= $lang === 'en' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?<?= e(http_build_query(array_merge($_GET, ['lang' => 'en']))) ?>">English</a>
-  <a class="btn btn-sm <?= $lang === 'am' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?<?= e(http_build_query(array_merge($_GET, ['lang' => 'am']))) ?>">አማርኛ</a>
-</div>
 <h1 class="h3"><?= e($t($changeId ? 'Change your booking' : 'Book an appointment')) ?></h1>
 <form method="post" id="booking">
   <?= csrf_field() ?>
