@@ -6,6 +6,9 @@
 // An error whose message is safe to show to the user.
 class BookingError extends Exception {}
 
+// Only ONE of these can be in a booking. The names must match the services table.
+const HAIRCUTS = ['Haircut with hair dye', 'Normal haircut', 'Skin fade or taper'];
+
 // Small helper so we do not repeat prepare + execute everywhere.
 function run(PDO $pdo, string $sql, array $values = []): PDOStatement
 {
@@ -30,9 +33,12 @@ function get_services(PDO $pdo, array $ids): array
     $ids = array_values(array_unique(array_map('intval', $ids)));
     if (!$ids) throw new BookingError('Choose at least one service.');
     $marks = implode(',', array_fill(0, count($ids), '?'));   // gives "?,?,?"
-    $services = run($pdo, "SELECT service_id, price, duration_min FROM services
+    $services = run($pdo, "SELECT service_id, name_en, price, duration_min FROM services
                            WHERE is_active = 1 AND service_id IN ($marks)", $ids)->fetchAll();
     if (count($services) !== count($ids)) throw new BookingError('One of the services is not available.');
+    if (count(array_intersect(array_column($services, 'name_en'), HAIRCUTS)) > 1) {
+        throw new BookingError('Choose only one haircut.');
+    }
     return $services;
 }
 
