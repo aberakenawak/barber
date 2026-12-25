@@ -23,7 +23,7 @@ $links = [
 </head>
 <body>
 <div class="pole"></div>
-<nav class="navbar navbar-expand-xl navbar-dark site-nav sticky-top">
+<nav class="navbar navbar-expand-xl navbar-dark site-nav sticky-top" style="background:#14213d">
   <div class="container">
     <a class="navbar-brand" href="<?= $b ?>index.php">✂ Expert Barber Shop</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
