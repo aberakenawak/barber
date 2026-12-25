@@ -33,20 +33,31 @@ require __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
 </div>
 
-<h2 class="h4"><?= e($text['contact']) ?></h2>
-<p class="mb-1">📍 <a href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= e(setting('shop_address')) ?></a></p>
-<p>📞 <a href="tel:<?= e(setting('shop_phone')) ?>"><?= e(setting('shop_phone')) ?></a></p>
+<?php $am = $lang === 'am'; $phone = setting('shop_phone'); ?>
+<h2 class="h3 mb-3" id="find-us"><?= e($text['contact']) ?></h2>
+<div class="card border-0 shadow overflow-hidden mb-4">
+  <div class="row g-0">
+    <div class="col-lg-5 p-4 p-lg-5 text-white" style="background:#14213d">
+      <h3 class="h5" style="color:#c9a227">📍 <?= e($text['address']) ?></h3>
+      <p class="mb-4"><?= e(setting('shop_address')) ?></p>
 
-<div class="d-flex flex-wrap gap-2 mb-4">
-    <a class="btn btn-gold" href="book.php"><?= e($text['book_now']) ?></a>
-    <?php if ($tiktok !== ''): ?>
-        <a class="btn btn-outline-dark" href="<?= e($tiktok) ?>" target="_blank" rel="noopener"><?= e($text['follow']) ?></a>
-    <?php endif; ?>
+      <h3 class="h5" style="color:#c9a227">🕒 <?= e($text['hours']) ?></h3>
+      <p class="mb-4"><?= $am ? 'በየቀኑ ከ2:30 እስከ 3:30 (በኢትዮጵያ ሰዓት)' : 'Every day, 2:30 to 3:30 Ethiopian time' ?></p>
+
+      <h3 class="h5" style="color:#c9a227">📞 <?= e($text['phone']) ?></h3>
+      <p class="h2 mb-4"><?= e($phone) ?></p>
+
+      <div class="d-grid gap-2">
+        <a class="btn btn-gold btn-lg" href="tel:<?= e($phone) ?>"><?= $am ? 'ይደውሉ' : 'Call us' ?></a>
+        <a class="btn btn-outline-light" href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= $am ? 'አቅጣጫ ያግኙ' : 'Get directions' ?></a>
+        <a class="btn btn-outline-light" href="https://www.tiktok.com/@amanbarber_1" target="_blank" rel="noopener"><?= e($text['follow']) ?></a>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <iframe class="d-block w-100 h-100 border-0" style="min-height:420px" title="Map" loading="lazy"
+              src="https://www.google.com/maps?q=Figa,+Addis+Ababa&amp;output=embed"></iframe>
+    </div>
+  </div>
 </div>
-
-<h2 class="h4" id="find-us"><?= e($text['find_us']) ?></h2>
-<p><a class="btn btn-gold" href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= $lang === 'am' ? 'በካርታ ይክፈቱ' : 'Open in Google Maps' ?></a></p>
-<iframe class="map" title="Map" loading="lazy"
-        src="https://www.google.com/maps?q=Figa,+Addis+Ababa&amp;output=embed"></iframe>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
