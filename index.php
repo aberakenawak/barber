@@ -8,17 +8,6 @@ if (isset($_GET['lang']) && ($_GET['lang'] === 'en' || $_GET['lang'] === 'am')) 
 $lang = (isset($_SESSION['lang']) && $_SESSION['lang'] === 'am') ? 'am' : 'en';
 $text = require __DIR__ . '/lang/' . $lang . '.php';
 
-// Featured styles. 'service' is the service number in the database.
-// Paste the shop's TikTok video link between the quotes of 'video'.
-$featured = [
-    ['service' => 5, 'photo' => 'fade.jpg', 'video' => ''],
-    ['service' => 1, 'photo' => 'haircut.jpg', 'video' => ''],
-    ['service' => 6, 'photo' => 'beard.jpg', 'video' => ''],
-];
-
-// Get the name of one active service
-$query = db()->prepare('SELECT name_en, name_am FROM services WHERE service_id = ? AND is_active = 1');
-
 // Ethiopian clock: 6 hours behind the international one (08:30 is 2:30)
 $ethTime = function (string $time): string {
     [$h, $m] = explode(':', $time);
@@ -66,9 +55,8 @@ require __DIR__ . '/includes/header.php';
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 justify-content-center mb-5">
 <?php for ($i = 1; $i <= 5; $i++): ?>
     <div class="col">
-        <a href="book.php">
-            <img src="assets/img/cut<?= $i ?>.png" alt="Haircut" class="w-100 rounded shadow" style="aspect-ratio:9/16; object-fit:cover">
-        </a>
+        <img src="assets/img/cut<?= $i ?>.png" alt="Haircut" class="w-100 rounded shadow"
+             style="aspect-ratio:9/16; object-fit:cover; border-bottom:5px solid #c9a227">
     </div>
 <?php endfor; ?>
 </div>
