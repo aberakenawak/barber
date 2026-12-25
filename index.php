@@ -95,9 +95,32 @@ require __DIR__ . '/includes/header.php';
     <img src="assets/img/qr-book.png" alt="QR code to the booking page" class="img-fluid qr" onerror="this.parentElement.remove()">
 </div>
 
-<div id="about" class="text-center mt-5">
-    <h2 class="h4"><?= $lang === 'am' ? 'ስለ እኛ' : 'About us' ?></h2>
-    <p><?= $lang === 'am' ? 'ተራዎን በኢንተርኔት ይያዙ፣ መጠበቅ ይቅር።' : 'Expert Barber Shop lets you book your turn online and skip the waiting.' ?></p>
+<?php $am = $lang === 'am'; ?>
+<div id="about" class="hero text-center mt-5">
+    <h2 class="display-6 mb-3"><?= $am ? 'ስለ እኛ' : 'About us' ?></h2>
+    <p class="lead mx-auto mb-5" style="max-width: 640px">
+        <?= $am
+            ? 'ኤክስፐርት የፀጉር ቤት በፊጋ የሚገኝ የወንዶች ፀጉር ቤት ነው። ተራዎን በኢንተርኔት ይይዛሉ፣ በሰዓትዎ ይመጣሉ፣ አምረው ይወጣሉ።'
+            : 'Expert Barber Shop is a men’s barbershop in Figa. Book your turn online, arrive on time and leave looking sharp.' ?>
+    </p>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="fs-1">✂️</div>
+            <h3 class="h5"><?= $am ? 'ጥራት ያለው ሥራ' : 'Sharp cuts' ?></h3>
+            <p class="mb-0"><?= $am ? 'ፌድ፣ መደበኛ ቁርጥ እና የፂም ማስተካከል።' : 'Fades, classic haircuts and beard shaping.' ?></p>
+        </div>
+        <div class="col-md-4">
+            <div class="fs-1">📅</div>
+            <h3 class="h5"><?= $am ? 'በኢንተርኔት ቀጠሮ' : 'Online booking' ?></h3>
+            <p class="mb-0"><?= $am ? 'አስተካካይዎን እና ሰዓትዎን ይምረጡ።' : 'Choose your barber and your time.' ?></p>
+        </div>
+        <div class="col-md-4">
+            <div class="fs-1">🕒</div>
+            <h3 class="h5"><?= $am ? 'በየቀኑ ክፍት' : 'Open every day' ?></h3>
+            <p class="mb-0"><?= $am ? 'ከ2:30 እስከ 3:30 (በኢትዮጵያ ሰዓት)።' : '2:30 to 3:30, Ethiopian time.' ?></p>
+        </div>
+    </div>
+    <a class="btn btn-gold btn-lg" href="book.php"><?= $am ? 'አሁን ይያዙ' : 'Book now' ?></a>
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
