@@ -17,18 +17,7 @@ $services = $query->fetchAll();
 $title = $text['services'];
 require __DIR__ . '/includes/header.php';
 ?>
-<link rel="stylesheet" href="assets/css/style.css">
 
-<!-- Page links and language switch -->
-<div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-sm btn-outline-dark" href="index.php"><?= e($text['home']) ?></a>
-    <a class="btn btn-sm btn-outline-dark" href="services.php"><?= e($text['services']) ?></a>
-    <a class="btn btn-sm btn-outline-dark" href="gallery.php"><?= e($text['gallery']) ?></a>
-    <span class="ms-auto">
-        <a class="btn btn-sm <?= $lang === 'en' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?lang=en">English</a>
-        <a class="btn btn-sm <?= $lang === 'am' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?lang=am">አማርኛ</a>
-    </span>
-</div>
 
 <h1 class="h3 mb-3"><?= e($text['services']) ?></h1>
 
