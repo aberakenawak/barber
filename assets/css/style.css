@@ -1,23 +1,24 @@
-:root { --navy:#14213d; --red:#b3262e; --blue:#1f4e8c; --brass:#c9a227; --paper:#f5f5f2; }
-body { background:var(--paper); color:var(--navy); font-family:'Noto Sans Ethiopic',system-ui,sans-serif; }
+:root { --navy:#14213d; --red:#b3262e; --blue:#1f4e8c; --brass:#c9a227; }
+body { background:#f5f5f2; color:var(--navy); font-family:'Noto Sans Ethiopic',system-ui,sans-serif; }
 h1,h2,h3,.navbar-brand { font-family:Oswald,'Noto Sans Ethiopic',sans-serif; }
 .pole { height:8px; background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px); }
-.site-nav, .site-footer { background:var(--navy); }
-.site-footer { color:#fff; }
-.navbar-brand { font-size:1.5rem; }
-.site-nav .nav-link:hover { color:var(--brass); }
+.site-nav, .site-footer { background:var(--navy); color:#fff; }
+.navbar-brand { font-size:1.6rem; }
+.menu-row { border-top:1px solid rgba(255,255,255,.2); }
+.menu-row a { color:#fff; text-decoration:none; }
+.menu-row a:hover { color:var(--brass); }
 .hero { background:var(--navy); color:#fff; padding:72px 20px; border-radius:6px; border:3px double var(--brass); }
 .hero h1 { font-size:clamp(2.4rem,7vw,4.5rem); }
 .btn-gold { --bs-btn-color:var(--navy); --bs-btn-bg:var(--brass); --bs-btn-border-color:var(--brass);
-  --bs-btn-hover-bg:#e0bb3d; --bs-btn-hover-color:var(--navy); --bs-btn-active-bg:#e0bb3d; font-weight:600; }
+  --bs-btn-hover-bg:#e0bb3d; --bs-btn-hover-color:var(--navy); font-weight:600; }
 .info-card { border:0; border-top:5px solid var(--red); border-radius:4px; }
 .phone-card { background:var(--red); color:#fff; border-top-color:var(--brass); }
 .phone-number { font-family:Oswald,sans-serif; font-size:2rem; color:#fff; text-decoration:none; display:block; }
 .service-card { border:0; border-bottom:5px solid var(--brass); border-radius:6px; overflow:hidden; }
-.style-photo { height:280px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-size:4rem; color:var(--brass); position:relative; }
+.style-photo { height:220px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-size:4rem; color:var(--brass); position:relative; }
 .style-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .price { font-weight:600; font-size:1.1rem; }
 .qr { width:180px; }
 .gallery-photo { width:100%; height:220px; object-fit:cover; border-radius:6px; }
 .map { width:100%; height:320px; border:0; border-radius:6px; }
-#about, #find-us { scroll-margin-top:90px; }
+#about, #find-us { scroll-margin-top:140px; }
