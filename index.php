@@ -120,7 +120,16 @@ require __DIR__ . '/includes/header.php';
             <p class="mb-0"><?= $am ? 'ከ2:30 እስከ 3:30 (በኢትዮጵያ ሰዓት)።' : '2:30 to 3:30, Ethiopian time.' ?></p>
         </div>
     </div>
-    <a class="btn btn-gold btn-lg" href="book.php"><?= $am ? 'አሁን ይያዙ' : 'Book now' ?></a>
+        <div class="border-top pt-4">
+        <h3 class="h4"><?= $am ? 'ሥራችንን በቲክቶክ ይመልከቱ' : 'See our work on TikTok' ?></h3>
+        <p><?= $am ? 'ፌድ፣ ቴፐር እና የፀጉር ዲዛይኖች ከሱቃችን።' : 'Clean fades, tapers and hair designs, straight from our chairs.' ?></p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a class="btn btn-gold btn-lg" href="book.php"><?= $am ? 'አሁን ይያዙ' : 'Book now' ?></a>
+            <a class="btn btn-outline-light btn-lg" href="https://www.tiktok.com/@amanbarber_1" target="_blank" rel="noopener">
+                <?= $am ? 'በቲክቶክ ይከተሉን' : 'Follow @amanbarber_1' ?>
+            </a>
+        </div>
+    </div>
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
