@@ -11,29 +11,24 @@ $text = require __DIR__ . '/lang/' . $lang . '.php';
 // Featured styles. 'service' is the service number in the database.
 // Paste the shop's TikTok video link between the quotes of 'video'.
 $featured = [
-    ['service' => 5, 'video' => ''],
-    ['service' => 1, 'video' => ''],
-    ['service' => 6, 'video' => ''],
+    ['service' => 5, 'photo' => 'fade.jpg', 'video' => ''],
+    ['service' => 1, 'photo' => 'haircut.jpg', 'video' => ''],
+    ['service' => 6, 'photo' => 'beard.jpg', 'video' => ''],
 ];
 
 // Get the name of one active service
 $query = db()->prepare('SELECT name_en, name_am FROM services WHERE service_id = ? AND is_active = 1');
 
+// Ethiopian clock: 6 hours behind the international one (08:30 is 2:30)
+$ethTime = function (string $time): string {
+    [$h, $m] = explode(':', $time);
+    return (((int) $h + 5) % 12 + 1) . ':' . $m;
+};
+
 $title = $text['home'];
 require __DIR__ . '/includes/header.php';
 ?>
-<link rel="stylesheet" href="assets/css/style.css">
 
-<!-- Page links and language switch -->
-<div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-sm btn-outline-dark" href="index.php"><?= e($text['home']) ?></a>
-    <a class="btn btn-sm btn-outline-dark" href="services.php"><?= e($text['services']) ?></a>
-    <a class="btn btn-sm btn-outline-dark" href="gallery.php"><?= e($text['gallery']) ?></a>
-    <span class="ms-auto">
-        <a class="btn btn-sm <?= $lang === 'en' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?lang=en">English</a>
-        <a class="btn btn-sm <?= $lang === 'am' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?lang=am">አማርኛ</a>
-    </span>
-</div>
 
 <div class="hero text-center mb-4">
     <p class="mb-1"><?= e($text['welcome']) ?></p>
@@ -44,22 +39,25 @@ require __DIR__ . '/includes/header.php';
 
 <div class="row g-3 text-center mb-4">
     <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
+        <div class="card info-card h-100"><div class="card-body">
             <h2 class="h5">📍 <?= e($text['address']) ?></h2>
-            <p class="mb-0"><?= e(setting('shop_address')) ?></p>
+            <p><?= e(setting('shop_address')) ?></p>
+            <a href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= $lang === 'am' ? 'በካርታ ይክፈቱ' : 'Open in Google Maps' ?></a>
         </div></div>
     </div>
     <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
+        <div class="card info-card h-100"><div class="card-body">
             <h2 class="h5">🕒 <?= e($text['hours']) ?></h2>
-            <p class="mb-0"><?= e(setting('opening_time')) ?> - <?= e(setting('closing_time')) ?></p>
+            <p class="fs-3 mb-0"><?= e($ethTime(setting('opening_time'))) ?> - <?= e($ethTime(setting('closing_time'))) ?></p>
+            <p class="mb-0"><?= $lang === 'am' ? 'ከጠዋት እስከ ምሽት (በኢትዮጵያ ሰዓት)' : 'Morning to night, Ethiopian time' ?></p>
             <small><?= e($text['every_day']) ?></small>
         </div></div>
     </div>
     <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
+        <div class="card info-card phone-card h-100"><div class="card-body">
             <h2 class="h5">📞 <?= e($text['phone']) ?></h2>
-            <p class="mb-0"><a href="tel:<?= e(setting('shop_phone')) ?>"><?= e(setting('shop_phone')) ?></a></p>
+            <a class="phone-number" href="tel:<?= e(setting('shop_phone')) ?>"><?= e(setting('shop_phone')) ?></a>
+            <a class="btn btn-light mt-2" href="tel:<?= e(setting('shop_phone')) ?>"><?= $lang === 'am' ? 'ይደውሉ' : 'Call the shop' ?></a>
         </div></div>
     </div>
 </div>
@@ -77,8 +75,10 @@ require __DIR__ . '/includes/header.php';
     ?>
     <div class="col-md-4">
         <div class="card service-card h-100 text-center">
+            <div class="style-photo">✂
+                <img src="assets/img/styles/<?= e($item['photo']) ?>" alt="<?= e($name) ?>" onerror="this.remove()">
+            </div>
             <div class="card-body">
-                <div class="display-5">✂️</div>
                 <h3 class="h5"><?= e($name) ?></h3>
                 <?php if ($item['video'] !== ''): ?>
                     <a class="btn btn-outline-dark mb-2" href="<?= e($item['video']) ?>" target="_blank" rel="noopener"><?= e($text['watch']) ?></a><br>
@@ -92,7 +92,12 @@ require __DIR__ . '/includes/header.php';
 
 <div class="text-center">
     <h2 class="h5"><?= e($text['scan']) ?></h2>
-    <img src="assets/img/qr-book.png" alt="QR code to the booking page" class="img-fluid qr">
+    <img src="assets/img/qr-book.png" alt="QR code to the booking page" class="img-fluid qr" onerror="this.parentElement.remove()">
+</div>
+
+<div id="about" class="text-center mt-5">
+    <h2 class="h4"><?= $lang === 'am' ? 'ስለ እኛ' : 'About us' ?></h2>
+    <p><?= $lang === 'am' ? 'ተራዎን በኢንተርኔት ይያዙ፣ መጠበቅ ይቅር።' : 'Expert Barber Shop lets you book your turn online and skip the waiting.' ?></p>
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
