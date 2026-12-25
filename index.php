@@ -96,8 +96,10 @@ require __DIR__ . '/includes/header.php';
         <p><?= $am ? 'ፌድ፣ ቴፐር እና የፀጉር ዲዛይኖች ከሱቃችን።' : 'Clean fades, tapers and hair designs, straight from our chairs.' ?></p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
             <a class="btn btn-gold btn-lg" href="book.php"><?= $am ? 'አሁን ይያዙ' : 'Book now' ?></a>
-            <a class="btn btn-outline-light btn-lg" href="https://www.tiktok.com/@amanbarber_1" target="_blank" rel="noopener">
-                <?= $am ? 'በቲክቶክ ይከተሉን' : 'Follow @amanbarber_1' ?>
+                        <a class="btn btn-outline-light btn-lg" href="https://www.tiktok.com/@amanbarber_1" target="_blank" rel="noopener"
+               title="@amanbarber_1" aria-label="<?= $am ? 'በቲክቶክ ይከተሉን' : 'Follow @amanbarber_1 on TikTok' ?>">
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+                <i class="bi bi-tiktok" aria-hidden="true"></i>
             </a>
         </div>
     </div>
