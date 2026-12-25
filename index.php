@@ -62,32 +62,15 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<h2 class="h4 mb-3"><?= e($text['featured']) ?></h2>
-<div class="row g-3 mb-4">
-<?php foreach ($featured as $item): ?>
-    <?php
-    $query->execute([$item['service']]);
-    $service = $query->fetch();
-    if (!$service) {
-        continue;   // the owner removed this service, so skip it
-    }
-    $name = ($lang === 'am' && $service['name_am']) ? $service['name_am'] : $service['name_en'];
-    ?>
-    <div class="col-md-4">
-        <div class="card service-card h-100 text-center">
-            <div class="style-photo">✂
-                <img src="assets/img/styles/<?= e($item['photo']) ?>" alt="<?= e($name) ?>" onerror="this.remove()">
-            </div>
-            <div class="card-body">
-                <h3 class="h5"><?= e($name) ?></h3>
-                <?php if ($item['video'] !== ''): ?>
-                    <a class="btn btn-outline-dark mb-2" href="<?= e($item['video']) ?>" target="_blank" rel="noopener"><?= e($text['watch']) ?></a><br>
-                <?php endif; ?>
-                <a class="btn btn-gold" href="book.php?service=<?= e($item['service']) ?>&amp;src=tiktok"><?= e($text['book_style']) ?></a>
-            </div>
-        </div>
+<h2 class="h3 text-center mb-4"><?= e($text['featured']) ?></h2>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 justify-content-center mb-5">
+<?php for ($i = 1; $i <= 5; $i++): ?>
+    <div class="col">
+        <a href="book.php">
+            <img src="assets/img/cut<?= $i ?>.png" alt="Haircut" class="w-100 rounded shadow" style="aspect-ratio:9/16; object-fit:cover">
+        </a>
     </div>
-<?php endforeach; ?>
+<?php endfor; ?>
 </div>
 
 <div class="text-center">

@@ -8,27 +8,24 @@ if (isset($_GET['lang']) && ($_GET['lang'] === 'en' || $_GET['lang'] === 'am')) 
 $lang = (isset($_SESSION['lang']) && $_SESSION['lang'] === 'am') ? 'am' : 'en';
 $text = require __DIR__ . '/lang/' . $lang . '.php';
 
-// Paste the shop's TikTok page link between the quotes
-$tiktok = '';
-
-// Every picture saved in assets/img/gallery/ is shown automatically
-$photos = glob(__DIR__ . '/assets/img/gallery/*.{jpg,jpeg,png,JPG,JPEG,PNG}', GLOB_BRACE);
+// The haircut pictures: cut1.png, cut2.png and so on in assets/img
+$photos = glob(__DIR__ . '/assets/img/cut*.png');
 
 $title = $text['gallery'];
 require __DIR__ . '/includes/header.php';
 ?>
 
-
-<h1 class="h3 mb-3"><?= e($text['our_work']) ?></h1>
+<h1 class="h3 text-center mb-4"><?= e($text['our_work']) ?></h1>
 
 <?php if (!$photos): ?>
     <p class="alert alert-info"><?= e($text['no_photos']) ?></p>
 <?php endif; ?>
 
-<div class="row g-3 mb-4">
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 justify-content-center mb-5">
 <?php foreach ($photos as $photo): ?>
-    <div class="col-6 col-md-4">
-        <img src="assets/img/gallery/<?= e(rawurlencode(basename($photo))) ?>" alt="<?= e($text['our_work']) ?>" class="gallery-photo">
+    <div class="col">
+        <img src="assets/img/<?= e(basename($photo)) ?>" alt="<?= e($text['our_work']) ?>" class="w-100 rounded shadow"
+             style="aspect-ratio:9/16; object-fit:cover; border-bottom:5px solid #c9a227">
     </div>
 <?php endforeach; ?>
 </div>
