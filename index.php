@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
         <div class="card info-card h-100"><div class="card-body">
             <h2 class="h5">📍 <?= e($text['address']) ?></h2>
             <p><?= e(setting('shop_address')) ?></p>
-            <a href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= $lang === 'am' ? 'በካርታ ይክፈቱ' : 'Open in Google Maps' ?></a>
+            <a class="btn btn-outline-dark px-4" href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener">🧭 <?= $lang === 'am' ? 'አቅጣጫ ያግኙ' : 'Get directions' ?></a>
         </div></div>
     </div>
     <div class="col-md-4">
