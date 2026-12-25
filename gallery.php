@@ -17,18 +17,7 @@ $photos = glob(__DIR__ . '/assets/img/gallery/*.{jpg,jpeg,png,JPG,JPEG,PNG}', GL
 $title = $text['gallery'];
 require __DIR__ . '/includes/header.php';
 ?>
-<link rel="stylesheet" href="assets/css/style.css">
 
-<!-- Page links and language switch -->
-<div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-sm btn-outline-dark" href="index.php"><?= e($text['home']) ?></a>
-    <a class="btn btn-sm btn-outline-dark" href="services.php"><?= e($text['services']) ?></a>
-    <a class="btn btn-sm btn-outline-dark" href="gallery.php"><?= e($text['gallery']) ?></a>
-    <span class="ms-auto">
-        <a class="btn btn-sm <?= $lang === 'en' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?lang=en">English</a>
-        <a class="btn btn-sm <?= $lang === 'am' ? 'btn-dark' : 'btn-outline-dark' ?>" href="?lang=am">አማርኛ</a>
-    </span>
-</div>
 
 <h1 class="h3 mb-3"><?= e($text['our_work']) ?></h1>
 
@@ -45,7 +34,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <h2 class="h4"><?= e($text['contact']) ?></h2>
-<p class="mb-1">📍 <?= e(setting('shop_address')) ?></p>
+<p class="mb-1">📍 <a href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= e(setting('shop_address')) ?></a></p>
 <p>📞 <a href="tel:<?= e(setting('shop_phone')) ?>"><?= e(setting('shop_phone')) ?></a></p>
 
 <div class="d-flex flex-wrap gap-2 mb-4">
@@ -55,7 +44,8 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
 </div>
 
-<h2 class="h4"><?= e($text['find_us']) ?></h2>
+<h2 class="h4" id="find-us"><?= e($text['find_us']) ?></h2>
+<p><a class="btn btn-gold" href="https://maps.app.goo.gl/qRzYABsybh2qULwQ9?g_st=app.nicegram.Share" target="_blank" rel="noopener"><?= $lang === 'am' ? 'በካርታ ይክፈቱ' : 'Open in Google Maps' ?></a></p>
 <iframe class="map" title="Map" loading="lazy"
         src="https://www.google.com/maps?q=Figa,+Addis+Ababa&amp;output=embed"></iframe>
 
