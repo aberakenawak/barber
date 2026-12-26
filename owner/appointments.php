@@ -5,7 +5,7 @@ require __DIR__ . '/../includes/booking.php';
 require __DIR__ . '/../includes/search.php';
 
 $in = fn(array $a, string $k): string => is_string($a[$k] ?? null) ? trim($a[$k]) : '';
-$canMove = function_exists('reschedule_booking'); // Kenawak's function
+$canMove = function_exists('move_booking'); // Kenawak's function
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect('appointments.php');
         }
         if ($action === 'move' && $canMove) {
-            reschedule_booking(db(), $id, (int) $in($_POST, 'barber_id'), $in($_POST, 'date'), $in($_POST, 'time'));
+            move_booking(db(), $id, (int) $in($_POST, 'barber_id'), $in($_POST, 'date'), $in($_POST, 'time'));
             flash('success', 'Booking moved.');
             redirect('appointments.php');
         }
